@@ -1,0 +1,18 @@
+services:
+  isolated-vpn:
+    image: hagb/docker-atrust:latest
+    container_name: isolated-vpn
+    restart: unless-stopped
+    devices:
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "127.0.0.1:1080:1080"   # SOCKS5 proxy
+      - "127.0.0.1:8888:8888"   # HTTP proxy
+      - "127.0.0.1:5901:5901"   # VNC login UI
+      - "127.0.0.1:54631:54631" # aTrust local control port
+    environment:
+      - PASSWORD=change_me_vnc_password
+      - URLWIN=1
+      - IPTABLES_LEGACY=1
