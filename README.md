@@ -2,7 +2,7 @@
 
 English | [简体中文](./README_zh.md)
 
-An Agent Skill (compatible with Antigravity and other `SKILL.md`-based coding agents) for connecting from a macOS machine—especially one already inside a corporate VPN or managed DNS environment—to SSH servers inside a **second private intranet** via a containerized VPN client (**Sangfor aTrust / EasyConnect**).
+An Agent Skill (compatible with **Antigravity**, **OpenAI Codex**, and other `SKILL.md`-based coding agents) for connecting from a macOS machine—especially one already inside a corporate VPN or managed DNS environment—to SSH servers inside a **second private intranet** via a containerized VPN client (**Sangfor aTrust / EasyConnect**).
 
 ## Why?
 
@@ -29,14 +29,47 @@ Host macOS (Primary VPN / Browser / DNS untouched)
   Target Intranet Server (SSH)
 ```
 
-## Installation as an Antigravity Global Skill
+## Prompt to Let Your AI Install This Skill Automatically
 
-Copy `SKILL.md` into your global Antigravity skills directory:
+You can paste one of the prompts below directly into **Antigravity** or **Codex**—the agent will download and install the skill for you:
+
+- **For Antigravity:**
+  > Please download the `SKILL.md` from `https://github.com/Klein1349/isolated-vpn-ssh` (raw URL: `https://raw.githubusercontent.com/Klein1349/isolated-vpn-ssh/main/SKILL.md`) and install it as my global Antigravity skill at `~/.gemini/config/skills/isolated-vpn-ssh/SKILL.md`. After installing, follow it to set up an isolated VPN container and configure SSH for my target intranet host.
+
+- **For OpenAI Codex:**
+  > Please download the `SKILL.md` from `https://github.com/Klein1349/isolated-vpn-ssh` (raw URL: `https://raw.githubusercontent.com/Klein1349/isolated-vpn-ssh/main/SKILL.md`) and install it as my global Codex skill at `~/.agents/skills/isolated-vpn-ssh/SKILL.md`. After installing, use `$isolated-vpn-ssh` to help me set up an isolated VPN container and scoped SSH access.
+
+---
+
+## Manual Skill Installation
+
+### Option 1: Antigravity (Global Skill)
 
 ```bash
 mkdir -p ~/.gemini/config/skills/isolated-vpn-ssh
-cp SKILL.md ~/.gemini/config/skills/isolated-vpn-ssh/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/Klein1349/isolated-vpn-ssh/main/SKILL.md \
+  -o ~/.gemini/config/skills/isolated-vpn-ssh/SKILL.md
 ```
+
+### Option 2: OpenAI Codex (Global or Repo Skill)
+
+Codex automatically discovers skills in `~/.agents/skills/<skill-name>/SKILL.md` (and maintains compatibility with the legacy `~/.codex/skills/` path):
+
+```bash
+# Global (recommended, available across all projects)
+mkdir -p ~/.agents/skills/isolated-vpn-ssh
+curl -fsSL https://raw.githubusercontent.com/Klein1349/isolated-vpn-ssh/main/SKILL.md \
+  -o ~/.agents/skills/isolated-vpn-ssh/SKILL.md
+
+# Optional: if you are on an older Codex build that only checks ~/.codex/skills
+mkdir -p ~/.codex/skills/isolated-vpn-ssh
+cp ~/.agents/skills/isolated-vpn-ssh/SKILL.md ~/.codex/skills/isolated-vpn-ssh/SKILL.md
+```
+
+- **Project-level (optional):** Place the file at `.agents/skills/isolated-vpn-ssh/SKILL.md` inside any repository.
+- **How to invoke in Codex:** Start a new Codex session (or run `/skills` to verify it is discovered), then either describe your task naturally or explicitly invoke it with `$isolated-vpn-ssh`.
+
+---
 
 ## Quick Start with Docker Compose
 
