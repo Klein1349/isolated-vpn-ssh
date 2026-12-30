@@ -1,5 +1,7 @@
 # isolated-vpn-ssh
 
+English | [简体中文](./README_zh.md)
+
 An Agent Skill (compatible with Antigravity and other `SKILL.md`-based coding agents) for connecting from a macOS machine—especially one already inside a corporate VPN or managed DNS environment—to SSH servers inside a **second private intranet** via a containerized VPN client (**Sangfor aTrust / EasyConnect**).
 
 ## Why?
