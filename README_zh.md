@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-一个面向 macOS 的 Agent Skill（适用于 Antigravity 及其他支持 `SKILL.md` 的 AI 编程助手）：当你的本机已经处在某一个公司内网 / 企业 VPN / 托管 DNS 环境中，同时又需要通过 SSH 访问**另一个内网**中的主机（依赖深信服 **aTrust / EasyConnect** 等客户端）时，用容器隔离该 VPN，实现**仅指定 SSH 主机走代理，宿主机零干扰**。
+一个面向 macOS 的 Agent Skill（同时支持 **Antigravity**、**OpenAI Codex** 及其他支持 `SKILL.md` 规范的 AI 编程助手）：当你的本机已经处在某一个公司内网 / 企业 VPN / 托管 DNS 环境中，同时又需要通过 SSH 访问**另一个内网**中的主机（依赖深信服 **aTrust / EasyConnect** 等客户端）时，用容器隔离该 VPN，实现**仅指定 SSH 主机走代理，宿主机零干扰**。
 
 ## 为什么需要这个方案？
 
@@ -29,14 +29,47 @@ macOS 宿主机（原有 VPN / 浏览器 / DNS 完全不受影响）
   目标内网服务器（SSH）
 ```
 
-## 安装为 Antigravity 全局 Skill
+## 让 AI 自动下载并安装本 Skill 的提示词
 
-将 `SKILL.md` 复制到全局 Skills 目录即可在所有工作区生效：
+你不需要手动复制文件，直接把下面对应的提示词发给 **Antigravity** 或 **Codex** 即可：
+
+- **发给 Antigravity：**
+  > 请从 `https://github.com/Klein1349/isolated-vpn-ssh` 下载 `SKILL.md`（直链：`https://raw.githubusercontent.com/Klein1349/isolated-vpn-ssh/main/SKILL.md`），保存到我的 Antigravity 全局 Skill 目录 `~/.gemini/config/skills/isolated-vpn-ssh/SKILL.md`。安装完成后，按照里面的步骤帮我部署容器隔离的 VPN 并配置目标内网主机的 SSH。
+
+- **发给 OpenAI Codex：**
+  > 请从 `https://github.com/Klein1349/isolated-vpn-ssh` 下载 `SKILL.md`（直链：`https://raw.githubusercontent.com/Klein1349/isolated-vpn-ssh/main/SKILL.md`），安装到我的 Codex 全局 Skill 目录 `~/.agents/skills/isolated-vpn-ssh/SKILL.md`（如旧版 Codex 需要则同步一份到 `~/.codex/skills/isolated-vpn-ssh/SKILL.md`）。装好后请启用 `$isolated-vpn-ssh`，帮我完成隔离 VPN 容器和 SSH 代理配置。
+
+---
+
+## 手动安装 Skill
+
+### 方式一：为 Antigravity 配置（全局生效）
 
 ```bash
 mkdir -p ~/.gemini/config/skills/isolated-vpn-ssh
-cp SKILL.md ~/.gemini/config/skills/isolated-vpn-ssh/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/Klein1349/isolated-vpn-ssh/main/SKILL.md \
+  -o ~/.gemini/config/skills/isolated-vpn-ssh/SKILL.md
 ```
+
+### 方式二：为 OpenAI Codex 配置（全局或项目级）
+
+Codex 默认自动扫描 `~/.agents/skills/<skill-name>/SKILL.md`（同时也向后兼容旧版的 `~/.codex/skills/` 路径）：
+
+```bash
+# 全局安装（推荐，对本机所有仓库生效）
+mkdir -p ~/.agents/skills/isolated-vpn-ssh
+curl -fsSL https://raw.githubusercontent.com/Klein1349/isolated-vpn-ssh/main/SKILL.md \
+  -o ~/.agents/skills/isolated-vpn-ssh/SKILL.md
+
+# 可选：如果你使用的是仅识别旧路径的 Codex 版本，可同步一份到 ~/.codex/skills
+mkdir -p ~/.codex/skills/isolated-vpn-ssh
+cp ~/.agents/skills/isolated-vpn-ssh/SKILL.md ~/.codex/skills/isolated-vpn-ssh/SKILL.md
+```
+
+- **项目级配置（可选）**：也可以将文件放到任意代码仓库的 `.agents/skills/isolated-vpn-ssh/SKILL.md`，仅对该仓库生效。
+- **在 Codex 中验证与触发**：新开一个 Codex 会话（或输入 `/skills` 查看是否已加载），之后既可以直接用自然语言描述需求自动触发，也可以显式输入 `$isolated-vpn-ssh` 调用。
+
+---
 
 ## 使用 Docker Compose 快速启动
 
